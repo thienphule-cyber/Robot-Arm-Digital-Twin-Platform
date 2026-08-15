@@ -1,0 +1,171 @@
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem;
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+    flex-shrink: 0;
+}
+
+header h1 {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* ── Status badge ────────────────────────────────────────────────────────── */
+.badge {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.badge.idle    { background: #21262d; color: #8b949e; }
+.badge.moving  { background: #1f6feb; color: #ffffff; }
+.badge.fault   { background: #da3633; color: #ffffff; }
+.badge.offline { background: #6e7681; color: #ffffff; }
+
+/* ── Main layout ─────────────────────────────────────────────────────────── */
+main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* ── 3D Viewport ─────────────────────────────────────────────────────────── */
+#viewport {
+    flex: 1;
+    position: relative;
+    background: #010409;
+}
+
+#viewport canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ── Control panel ───────────────────────────────────────────────────────── */
+#control-panel {
+    width: 280px;
+    padding: 1.25rem 1rem;
+    background: #161b22;
+    border-left: 1px solid #30363d;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    flex-shrink: 0;
+}
+
+#control-panel h2 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* ── Joint sliders ───────────────────────────────────────────────────────── */
+#joint-sliders {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.joint-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.joint-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.8rem;
+}
+
+.joint-name {
+    font-weight: 600;
+    color: #58a6ff;
+}
+
+.joint-value {
+    color: #8b949e;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 4px;
+    accent-color: #58a6ff;
+    cursor: pointer;
+}
+
+.joint-limits {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: #484f58;
+}
+
+/* ── Action buttons ──────────────────────────────────────────────────────── */
+.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.actions button {
+    flex: 1;
+    padding: 0.5rem 0;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.actions button:hover { opacity: 0.8; }
+
+#btn-apply {
+    background: #238636;
+    color: #ffffff;
+}
+
+#btn-reset {
+    background: #21262d;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+}
+
+/* ── Error message ───────────────────────────────────────────────────────── */
+#error-msg {
+    font-size: 0.75rem;
+    color: #f85149;
+    text-align: center;
+    display: none;
+}

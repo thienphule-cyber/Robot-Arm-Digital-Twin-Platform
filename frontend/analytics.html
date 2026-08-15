@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Robot Digital Twin — Analytics</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/analytics.css" />
+</head>
+<body>
+
+<header>
+    <h1>Robot Digital Twin</h1>
+    <nav>
+        <a href="index.html">Control</a>
+        <a href="simulation.html">Simulation</a>
+        <a href="trajectory.html">Trajectory</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="safety.html">Safety</a>
+        <a href="analytics.html" class="active">Analytics</a>
+    </nav>
+    <span id="status-badge" class="badge idle">IDLE</span>
+    <span id="session-badge" class="badge offline">NO SESSION</span>
+</header>
+
+<main id="analytics-main">
+
+    <!-- ── Session controls ── -->
+    <section id="session-bar">
+        <div id="session-info">
+            <span class="session-label">Session</span>
+            <span id="session-id-val">—</span>
+            <span class="session-label">Duration</span>
+            <span id="session-duration-val">—</span>
+            <span class="session-label">Ticks</span>
+            <span id="session-ticks-val">—</span>
+            <span class="session-label">Cycles</span>
+            <span id="session-cycles-val">—</span>
+            <span class="session-label">Alarms</span>
+            <span id="session-alarms-val">—</span>
+        </div>
+        <div id="session-buttons">
+            <button id="btn-start-session"  class="sess-btn green">▶ Start Logging</button>
+            <button id="btn-stop-session"   class="sess-btn red"   disabled>■ Stop</button>
+            <button id="btn-reset-session"  class="sess-btn grey">↺ Reset</button>
+            <button id="btn-refresh-report" class="sess-btn blue">⟳ Refresh</button>
+        </div>
+    </section>
+
+    <!-- ── Summary stat cards ── -->
+    <section id="summary-cards">
+        <div class="stat-card">
+            <span class="stat-label">Simulation Time</span>
+            <span class="stat-value" id="stat-sim-time">—</span>
+            <span class="stat-unit">sec</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Motion Cycles</span>
+            <span class="stat-value" id="stat-cycles">—</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Total Alarms</span>
+            <span class="stat-value" id="stat-alarms">—</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Emergency Stops</span>
+            <span class="stat-value" id="stat-estops">—</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Max Temperature</span>
+            <span class="stat-value" id="stat-max-temp">—</span>
+            <span class="stat-unit">°C</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Max Current</span>
+            <span class="stat-value" id="stat-max-curr">—</span>
+            <span class="stat-unit">A</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Max Velocity</span>
+            <span class="stat-value" id="stat-max-vel">—</span>
+            <span class="stat-unit">°/s</span>
+        </div>
+    </section>
+
+    <!-- ── Main analytics grid ── -->
+    <section id="analytics-grid">
+
+        <!-- Per-joint analytics table -->
+        <div class="analytics-card" id="card-joint-table">
+            <div class="analytics-card-header">
+                <h2>Joint Analytics</h2>
+            </div>
+            <div id="joint-table-wrap">
+                <table id="joint-analytics-table">
+                    <thead>
+                        <tr>
+                            <th>Joint</th>
+                            <th>Min Pos°</th>
+                            <th>Max Pos°</th>
+                            <th>Avg Pos°</th>
+                            <th>Max Vel°/s</th>
+                            <th>Max Temp°C</th>
+                            <th>Avg Temp°C</th>
+                            <th>Max Curr A</th>
+                            <th>Avg Curr A</th>
+                        </tr>
+                    </thead>
+                    <tbody id="joint-analytics-tbody">
+                        <tr>
+                            <td colspan="9" class="analytics-empty">
+                                Start a session to collect data
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Temperature chart -->
+        <div class="analytics-card" id="card-temp-chart">
+            <div class="analytics-card-header">
+                <h2>Max Temperature per Joint</h2>
+                <span class="analytics-unit">°C</span>
+            </div>
+            <canvas id="chart-temperature"></canvas>
+        </div>
+
+        <!-- Current chart -->
+        <div class="analytics-card" id="card-curr-chart">
+            <div class="analytics-card-header">
+                <h2>Max Current per Joint</h2>
+                <span class="analytics-unit">A</span>
+            </div>
+            <canvas id="chart-current"></canvas>
+        </div>
+
+        <!-- Velocity chart -->
+        <div class="analytics-card" id="card-vel-chart">
+            <div class="analytics-card-header">
+                <h2>Max Velocity per Joint</h2>
+                <span class="analytics-unit">°/s</span>
+            </div>
+            <canvas id="chart-velocity"></canvas>
+        </div>
+
+        <!-- Session history -->
+        <div class="analytics-card" id="card-session-history">
+            <div class="analytics-card-header">
+                <h2>Session History</h2>
+            </div>
+            <div id="session-history-wrap">
+                <table id="session-history-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Status</th>
+                            <th>Duration</th>
+                            <th>Ticks</th>
+                            <th>Cycles</th>
+                            <th>Alarms</th>
+                            <th>E-Stops</th>
+                        </tr>
+                    </thead>
+                    <tbody id="session-history-tbody">
+                        <tr>
+                            <td colspan="7" class="analytics-empty">
+                                No sessions recorded
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<!-- Chart.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/analytics.js"></script>
+
+</body>
+</html>

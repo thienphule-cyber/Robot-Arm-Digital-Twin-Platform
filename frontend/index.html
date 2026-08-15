@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Robot Digital Twin — Phase 6</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/kinematics.css" />
+</head>
+<body>
+
+<header>
+    <h1>Robot Digital Twin</h1>
+    <nav>
+        <a href="index.html" class="active">Control</a>
+        <a href="simulation.html">Simulation</a>
+        <a href="trajectory.html">Trajectory</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="safety.html">Safety</a>
+        <a href="analytics.html">Analytics</a>
+    </nav>
+    <span id="status-badge" class="badge idle">IDLE</span>
+</header>
+
+<main>
+    <!-- 3D viewport -->
+    <section id="viewport">
+        <!-- Three.js canvas injected by robot3d.js -->
+    </section>
+
+    <!-- Right-side control panel -->
+    <section id="control-panel">
+
+        <!-- ── Joint control ── -->
+        <h2>Joint Control</h2>
+        <div id="joint-sliders"></div>
+
+        <div class="actions">
+            <button id="btn-apply">Apply</button>
+            <button id="btn-reset">Reset</button>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <!-- ── End-effector pose ── -->
+        <div id="ee-panel">
+            <h2>End Effector</h2>
+
+            <!-- Live FK toggle -->
+            <div class="fk-mode-row">
+                <span>Live FK</span>
+                <label>
+                    <input type="checkbox" id="fk-live" checked />
+                    Auto-update
+                </label>
+            </div>
+
+            <div class="ee-grid">
+
+                <!-- Position -->
+                <div class="ee-group">
+                    <div class="ee-group-label">Position</div>
+
+                    <div class="ee-row">
+                        <span class="ee-axis">X</span>
+                        <span class="ee-value" id="ee-x">—</span>
+                        <span class="ee-unit">mm</span>
+                    </div>
+                    <div class="ee-row">
+                        <span class="ee-axis">Y</span>
+                        <span class="ee-value" id="ee-y">—</span>
+                        <span class="ee-unit">mm</span>
+                    </div>
+                    <div class="ee-row">
+                        <span class="ee-axis">Z</span>
+                        <span class="ee-value" id="ee-z">—</span>
+                        <span class="ee-unit">mm</span>
+                    </div>
+                </div>
+
+                <!-- Orientation -->
+                <div class="ee-group">
+                    <div class="ee-group-label">Orientation</div>
+
+                    <div class="ee-row">
+                        <span class="ee-axis">R</span>
+                        <span class="ee-value" id="ee-roll">—</span>
+                        <span class="ee-unit">deg</span>
+                    </div>
+                    <div class="ee-row">
+                        <span class="ee-axis">P</span>
+                        <span class="ee-value" id="ee-pitch">—</span>
+                        <span class="ee-unit">deg</span>
+                    </div>
+                    <div class="ee-row">
+                        <span class="ee-axis">Y</span>
+                        <span class="ee-value" id="ee-yaw">—</span>
+                        <span class="ee-unit">deg</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<!-- Three.js (CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<!-- App modules — order matters -->
+<script src="js/api.js"></script>
+<script src="js/kinematics.js"></script>
+<script src="js/robot3d.js"></script>
+<script src="js/controls.js"></script>
+
+</body>
+</html>

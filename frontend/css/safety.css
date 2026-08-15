@@ -1,0 +1,362 @@
+/* ── Safety page layout ──────────────────────────────────────────────────────── */
+
+body { overflow: auto; }
+
+#safety-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    overflow-y: auto;
+    background: #0d1117;
+}
+
+/* ── Emergency stop banner ───────────────────────────────────────────────────── */
+
+#estop-banner {
+    background: #3d1c1c;
+    border: 2px solid #da3633;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    animation: estop-pulse 1s ease-in-out infinite alternate;
+}
+
+#estop-banner.hidden { display: none; }
+
+@keyframes estop-pulse {
+    from { border-color: #da3633; }
+    to   { border-color: #ff6b6b; }
+}
+
+#estop-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#estop-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+#estop-text {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #f85149;
+    letter-spacing: 0.05em;
+    flex: 1;
+}
+
+#btn-acknowledge {
+    padding: 0.4rem 0.9rem;
+    background: #da3633;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 0.15s;
+}
+
+#btn-acknowledge:hover { opacity: 0.8; }
+
+/* ── E-stop badge ────────────────────────────────────────────────────────────── */
+
+.badge.safe   { background: #238636; color: #ffffff; }
+.badge.estop  { background: #da3633; color: #ffffff; animation: badge-blink 0.8s step-end infinite; }
+
+@keyframes badge-blink {
+    50% { opacity: 0.4; }
+}
+
+/* ── Safety grid ─────────────────────────────────────────────────────────────── */
+
+#safety-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+/* ── Safety card ─────────────────────────────────────────────────────────────── */
+
+.safety-card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.safety-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.safety-card-header h2 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* ── Status rows ─────────────────────────────────────────────────────────────── */
+
+#status-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+}
+
+.status-label { color: #8b949e; }
+
+.status-value {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.status-value.ok       { color: #3fb950; }
+.status-value.warn     { color: #e3b341; }
+.status-value.critical { color: #f85149; }
+
+/* ── Violation list ──────────────────────────────────────────────────────────── */
+
+#violation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.violation-item {
+    background: #2d1c1c;
+    border-left: 3px solid #da3633;
+    border-radius: 4px;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.72rem;
+    color: #f85149;
+    line-height: 1.4;
+}
+
+.violation-item.medium {
+    background: #2d2414;
+    border-left-color: #e3b341;
+    color: #e3b341;
+}
+
+/* ── Alarm list ──────────────────────────────────────────────────────────────── */
+
+#alarm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.alarm-item {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.alarm-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.alarm-level {
+    font-weight: 700;
+    font-size: 0.68rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+}
+
+.alarm-level.LOW      { background: #21262d; color: #8b949e; }
+.alarm-level.MEDIUM   { background: #2d2414; color: #e3b341; }
+.alarm-level.HIGH     { background: #2d1c1c; color: #f0883e; }
+.alarm-level.CRITICAL { background: #3d1c1c; color: #f85149; }
+
+.alarm-joint   { color: #58a6ff; font-weight: 600; font-size: 0.7rem; }
+.alarm-message { color: #8b949e; font-size: 0.7rem; }
+
+.small-btn {
+    padding: 0.2rem 0.6rem;
+    background: #21262d;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.small-btn:hover { opacity: 0.8; }
+
+/* ── Fault injection panel ───────────────────────────────────────────────────── */
+
+.fault-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    color: #8b949e;
+}
+
+.fault-row label { flex-shrink: 0; }
+
+.fault-row select {
+    flex: 1;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    color: #e6edf3;
+    font-size: 0.78rem;
+    padding: 0.25rem 0.4rem;
+}
+
+.fault-row select:focus {
+    outline: none;
+    border-color: #58a6ff;
+}
+
+#fault-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+}
+
+.fault-btn {
+    padding: 0.45rem 0.5rem;
+    background: #21262d;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.fault-btn:hover {
+    background: #2d1c1c;
+    border-color: #da3633;
+    color: #f85149;
+}
+
+.fault-btn.active {
+    background: #3d1c1c;
+    border-color: #da3633;
+    color: #f85149;
+}
+
+.clear-btn {
+    padding: 0.4rem;
+    background: #21262d;
+    color: #8b949e;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    width: 100%;
+}
+
+.clear-btn:hover { opacity: 0.8; }
+
+/* ── Active fault list ───────────────────────────────────────────────────────── */
+
+#active-fault-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.fault-item {
+    background: #2d1c1c;
+    border-left: 3px solid #da3633;
+    border-radius: 4px;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.72rem;
+    color: #f85149;
+    display: flex;
+    justify-content: space-between;
+}
+
+.fault-item-type  { font-weight: 600; }
+.fault-item-joint { color: #58a6ff; }
+
+/* ── Alarm history table ─────────────────────────────────────────────────────── */
+
+#alarm-history-wrap {
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid #21262d;
+    border-radius: 6px;
+}
+
+#alarm-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+}
+
+#alarm-history-table thead {
+    position: sticky;
+    top: 0;
+    background: #161b22;
+    z-index: 1;
+}
+
+#alarm-history-table th {
+    text-align: left;
+    color: #484f58;
+    font-weight: 600;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.3rem 0.5rem;
+    border-bottom: 1px solid #21262d;
+}
+
+#alarm-history-table td {
+    padding: 0.25rem 0.5rem;
+    color: #8b949e;
+    border-bottom: 1px solid #0d1117;
+    vertical-align: top;
+}
+
+#alarm-history-table td:first-child { color: #484f58; }
+
+/* ── Utility ─────────────────────────────────────────────────────────────────── */
+
+.empty-msg {
+    font-size: 0.72rem;
+    color: #484f58;
+    font-style: italic;
+    padding: 0.25rem 0;
+}

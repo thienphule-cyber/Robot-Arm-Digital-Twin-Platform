@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Robot Digital Twin — Safety</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/simulation.css" />
+    <link rel="stylesheet" href="css/safety.css" />
+</head>
+<body>
+
+<header>
+    <h1>Robot Digital Twin</h1>
+    <nav>
+        <a href="index.html">Control</a>
+        <a href="simulation.html">Simulation</a>
+        <a href="trajectory.html">Trajectory</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="safety.html" class="active">Safety</a>
+        <a href="analytics.html">Analytics</a>
+    </nav>
+    <span id="status-badge" class="badge idle">IDLE</span>
+    <span id="estop-badge"  class="badge safe">SAFE</span>
+</header>
+
+<main id="safety-main">
+
+    <!-- ── Emergency stop banner ── -->
+    <div id="estop-banner" class="hidden">
+        <div id="estop-content">
+            <span id="estop-icon">⚠</span>
+            <span id="estop-text">EMERGENCY STOP ACTIVE</span>
+            <button id="btn-acknowledge">Acknowledge &amp; Reset</button>
+        </div>
+    </div>
+
+    <!-- ── Main grid ── -->
+    <div id="safety-grid">
+
+        <!-- Safety status panel -->
+        <div class="safety-card" id="card-status">
+            <div class="safety-card-header">
+                <h2>Safety Status</h2>
+            </div>
+            <div id="status-rows">
+                <div class="status-row">
+                    <span class="status-label">Emergency Stop</span>
+                    <span class="status-value" id="val-estop">—</span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">Critical Alarm</span>
+                    <span class="status-value" id="val-critical">—</span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">Active Alarms</span>
+                    <span class="status-value" id="val-alarm-count">—</span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">Active Faults</span>
+                    <span class="status-value" id="val-fault">—</span>
+                </div>
+            </div>
+
+            <div class="safety-card-header" style="margin-top:0.75rem;">
+                <h2>Active Violations</h2>
+            </div>
+            <div id="violation-list">
+                <span class="empty-msg">No violations</span>
+            </div>
+        </div>
+
+        <!-- Active alarms panel -->
+        <div class="safety-card" id="card-alarms">
+            <div class="safety-card-header">
+                <h2>Active Alarms</h2>
+                <button id="btn-ack-alarms" class="small-btn">Acknowledge All</button>
+            </div>
+            <div id="alarm-list">
+                <span class="empty-msg">No active alarms</span>
+            </div>
+        </div>
+
+        <!-- Fault injection panel -->
+        <div class="safety-card" id="card-fault">
+            <div class="safety-card-header">
+                <h2>Fault Injection</h2>
+            </div>
+
+            <!-- Joint selector -->
+            <div class="fault-row">
+                <label for="fault-joint">Joint</label>
+                <select id="fault-joint">
+                    <option value="1">J1</option>
+                    <option value="2">J2</option>
+                    <option value="3">J3</option>
+                    <option value="4">J4</option>
+                    <option value="5">J5</option>
+                    <option value="6">J6</option>
+                </select>
+            </div>
+
+            <!-- Fault type buttons -->
+            <div id="fault-buttons">
+                <button class="fault-btn" data-type="OVERCURRENT">
+                    ⚡ Overcurrent
+                </button>
+                <button class="fault-btn" data-type="OVERTEMPERATURE">
+                    🌡 Overtemperature
+                </button>
+                <button class="fault-btn" data-type="ENCODER_FAILURE">
+                    📡 Encoder Failure
+                </button>
+                <button class="fault-btn" data-type="COLLISION">
+                    💥 Collision
+                </button>
+                <button class="fault-btn" data-type="COMMUNICATION_FAILURE">
+                    📶 Comm. Failure
+                </button>
+            </div>
+
+            <button id="btn-clear-faults" class="clear-btn">
+                ✕ Clear All Faults
+            </button>
+
+            <!-- Active faults display -->
+            <div class="safety-card-header" style="margin-top:0.75rem;">
+                <h2>Active Faults</h2>
+            </div>
+            <div id="active-fault-list">
+                <span class="empty-msg">No active faults</span>
+            </div>
+        </div>
+
+        <!-- Alarm history panel -->
+        <div class="safety-card" id="card-history">
+            <div class="safety-card-header">
+                <h2>Alarm History</h2>
+            </div>
+            <div id="alarm-history-wrap">
+                <table id="alarm-history-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Level</th>
+                            <th>Joint</th>
+                            <th>Message</th>
+                            <th>Ack</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alarm-history-tbody">
+                        <tr>
+                            <td colspan="5" class="empty-msg">No alarm history</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<script src="js/safety.js"></script>
+<script src="js/fault.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+/* ── End-effector pose panel ─────────────────────────────────────────────────── */
+
+#ee-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#ee-panel h2 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* ── Two-column grid: Position | Orientation ─────────────────────────────────── */
+
+.ee-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.ee-group {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.ee-group-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #484f58;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.2rem;
+}
+
+/* ── Individual axis row ─────────────────────────────────────────────────────── */
+
+.ee-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.78rem;
+}
+
+.ee-axis {
+    color: #58a6ff;
+    font-weight: 600;
+    width: 1.2rem;
+}
+
+.ee-value {
+    color: #e6edf3;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    flex: 1;
+}
+
+.ee-unit {
+    color: #484f58;
+    font-size: 0.68rem;
+    margin-left: 0.25rem;
+    width: 2rem;
+    text-align: right;
+}
+
+/* ── Update indicator ────────────────────────────────────────────────────────── */
+
+.ee-group.updating {
+    border-color: #1f6feb;
+    transition: border-color 0.15s;
+}
+
+/* ── Divider between joint control and pose panel ────────────────────────────── */
+
+.panel-divider {
+    height: 1px;
+    background: #30363d;
+    margin: 0.25rem 0;
+}
+
+/* ── FK mode toggle ──────────────────────────────────────────────────────────── */
+
+.fk-mode-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #8b949e;
+}
+
+.fk-mode-row label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+input[type="checkbox"]#fk-live {
+    accent-color: #58a6ff;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}

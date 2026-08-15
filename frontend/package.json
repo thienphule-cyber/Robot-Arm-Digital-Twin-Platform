@@ -1,0 +1,14 @@
+{
+  "name": "robot-digital-twin-frontend",
+  "version": "1.0.0",
+  "description": "Frontend tests for Robot Digital Twin Phase 1",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}

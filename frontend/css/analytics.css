@@ -1,0 +1,251 @@
+/* ── Analytics page layout ───────────────────────────────────────────────────── */
+
+body { overflow: auto; }
+
+#analytics-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    overflow-y: auto;
+    background: #0d1117;
+}
+
+/* ── Session badge ───────────────────────────────────────────────────────────── */
+
+.badge.recording  { background: #238636; color: #fff; animation: rec-blink 1s step-end infinite; }
+.badge.stopped    { background: #6e7681; color: #fff; }
+
+@keyframes rec-blink { 50% { opacity: 0.5; } }
+
+/* ── Session bar ─────────────────────────────────────────────────────────────── */
+
+#session-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    flex-wrap: wrap;
+}
+
+#session-info {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    flex: 1;
+    font-size: 0.78rem;
+}
+
+.session-label {
+    color: #484f58;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+#session-info span:not(.session-label) {
+    color: #58a6ff;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin-right: 0.75rem;
+}
+
+#session-buttons {
+    display: flex;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.sess-btn {
+    padding: 0.35rem 0.75rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.sess-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.sess-btn:not(:disabled):hover { opacity: 0.8; }
+
+.sess-btn.green { background: #238636; color: #fff; }
+.sess-btn.red   { background: #da3633; color: #fff; }
+.sess-btn.grey  { background: #21262d; color: #e6edf3;
+                  border: 1px solid #30363d; }
+.sess-btn.blue  { background: #1f6feb; color: #fff; }
+
+/* ── Summary stat cards ──────────────────────────────────────────────────────── */
+
+#summary-cards {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    flex: 1;
+    min-width: 110px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.stat-label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: #484f58;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #58a6ff;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.stat-unit {
+    font-size: 0.62rem;
+    color: #484f58;
+}
+
+/* ── Analytics grid ──────────────────────────────────────────────────────────── */
+
+#analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.75rem;
+}
+
+#card-joint-table,
+#card-session-history {
+    grid-column: 1 / -1;
+}
+
+/* ── Analytics card ──────────────────────────────────────────────────────────── */
+
+.analytics-card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.analytics-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.analytics-card-header h2 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.analytics-unit {
+    font-size: 0.65rem;
+    color: #484f58;
+}
+
+/* ── Joint analytics table ───────────────────────────────────────────────────── */
+
+#joint-table-wrap,
+#session-history-wrap {
+    overflow-x: auto;
+    border: 1px solid #21262d;
+    border-radius: 6px;
+}
+
+#joint-analytics-table,
+#session-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+    white-space: nowrap;
+}
+
+#joint-analytics-table thead,
+#session-history-table thead {
+    position: sticky;
+    top: 0;
+    background: #161b22;
+    z-index: 1;
+}
+
+#joint-analytics-table th,
+#session-history-table th {
+    text-align: right;
+    color: #484f58;
+    font-weight: 600;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.3rem 0.6rem;
+    border-bottom: 1px solid #21262d;
+}
+
+#joint-analytics-table th:first-child,
+#session-history-table th:first-child {
+    text-align: left;
+}
+
+#joint-analytics-table td,
+#session-history-table td {
+    padding: 0.25rem 0.6rem;
+    text-align: right;
+    color: #e6edf3;
+    font-variant-numeric: tabular-nums;
+    border-bottom: 1px solid #0d1117;
+}
+
+#joint-analytics-table td:first-child,
+#session-history-table td:first-child {
+    text-align: left;
+    color: #58a6ff;
+    font-weight: 600;
+}
+
+.analytics-empty {
+    text-align: center !important;
+    color: #484f58 !important;
+    font-style: italic;
+    padding: 1rem !important;
+}
+
+/* ── Session history status badges ──────────────────────────────────────────── */
+
+.sess-status {
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.sess-status.ACTIVE  { background: #238636; color: #fff; }
+.sess-status.STOPPED { background: #21262d; color: #8b949e; }
+.sess-status.RESET   { background: #6e7681; color: #fff; }
+
+/* ── Charts ──────────────────────────────────────────────────────────────────── */
+
+.analytics-card canvas {
+    max-height: 200px;
+}

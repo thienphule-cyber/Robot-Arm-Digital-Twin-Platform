@@ -1,0 +1,270 @@
+/* ── Dashboard layout ────────────────────────────────────────────────────────── */
+
+body {
+    overflow: auto;
+}
+
+#dashboard-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    overflow-y: auto;
+    background: #0d1117;
+}
+
+/* ── Summary bar ─────────────────────────────────────────────────────────────── */
+
+#summary-bar {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.summary-card {
+    flex: 1;
+    min-width: 120px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.summary-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #484f58;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.summary-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #58a6ff;
+    font-variant-numeric: tabular-nums;
+}
+
+.summary-unit {
+    font-size: 0.65rem;
+    color: #484f58;
+}
+
+/* ── Dashboard grid ──────────────────────────────────────────────────────────── */
+
+#dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 0.75rem;
+}
+
+#card-joint-table {
+    grid-column: 1 / -1;   /* full width */
+}
+
+/* ── Dash card ───────────────────────────────────────────────────────────────── */
+
+.dash-card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.dash-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.dash-card-header h2 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.dash-card-unit {
+    font-size: 0.65rem;
+    color: #484f58;
+}
+
+/* ── Telemetry table ─────────────────────────────────────────────────────────── */
+
+#telemetry-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+}
+
+#telemetry-table th {
+    text-align: right;
+    color: #484f58;
+    font-weight: 600;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.25rem 0.75rem 0.25rem 0;
+    border-bottom: 1px solid #21262d;
+}
+
+#telemetry-table th:first-child { text-align: left; }
+
+#telemetry-table td {
+    padding: 0.3rem 0.75rem 0.3rem 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #e6edf3;
+    border-bottom: 1px solid #0d1117;
+}
+
+#telemetry-table td:first-child {
+    text-align: left;
+    color: #58a6ff;
+    font-weight: 600;
+}
+
+#telemetry-table tr.warning td { color: #e3b341; }
+#telemetry-table tr.danger  td { color: #f85149; }
+
+/* ── Temperature gauges ──────────────────────────────────────────────────────── */
+
+#temp-gauges {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.gauge-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.gauge-label {
+    width: 2rem;
+    color: #58a6ff;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.gauge-track {
+    flex: 1;
+    height: 8px;
+    background: #21262d;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.gauge-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.1s ease, background 0.3s;
+    background: #238636;
+}
+
+.gauge-fill.warm   { background: #9e6a03; }
+.gauge-fill.hot    { background: #da3633; }
+
+.gauge-value {
+    width: 4rem;
+    text-align: right;
+    color: #e6edf3;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    flex-shrink: 0;
+}
+
+/* ── Current bars ────────────────────────────────────────────────────────────── */
+
+#current-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.curr-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.curr-label {
+    width: 2rem;
+    color: #58a6ff;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.curr-track {
+    flex: 1;
+    height: 8px;
+    background: #21262d;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.curr-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: #1f6feb;
+    transition: width 0.1s ease;
+}
+
+.curr-value {
+    width: 4rem;
+    text-align: right;
+    color: #e6edf3;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    flex-shrink: 0;
+}
+
+/* ── Velocity sparklines ─────────────────────────────────────────────────────── */
+
+#velocity-sparklines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.spark-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.spark-label {
+    width: 2rem;
+    font-size: 0.75rem;
+    color: #58a6ff;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.spark-canvas {
+    flex: 1;
+    height: 32px;
+    background: #0d1117;
+    border-radius: 4px;
+}
+
+.spark-value {
+    width: 5rem;
+    text-align: right;
+    font-size: 0.72rem;
+    color: #e6edf3;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
